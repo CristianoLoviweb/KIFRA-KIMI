@@ -1,0 +1,161 @@
+KIFRA-KIMI
+│
+├── README.md
+├── LICENSE
+├── .gitignore
+│
+├── docs
+│   │
+│   ├── 00_PROJETO.md
+│   ├── 01_EMPRESA.md
+│   ├── 02_PRODUTO.md
+│   ├── 03_MODELO_DE_NEGOCIO.md
+│   ├── 04_PERSONAS.md
+│   ├── 05_OBJETIVOS.md
+│   ├── 06_STACK_TECNOLOGICA.md
+│   ├── 07_ARQUITETURA.md
+│   ├── 08_ARQUITETURA_DA_INTELIGENCIA.md
+│   ├── 09_DESIGN_SYSTEM.md
+│   ├── 10_SEGURANCA_DA_INFORMACAO.md
+│   ├── 11_MASTER_CONTEXT.md
+│   ├── 12_PADROES_DE_DESENVOLVIMENTO.md
+│   ├── 13_PADROES_PARA_IA.md
+│   ├── 14_GLOSSARIO.md
+│   ├── 15_EVENTOS_DO_SISTEMA.md
+│   ├── 16_ROADMAP_GERAL.md
+│   │
+│   ├── arquitetura
+│   │   │
+│   │   ├── 01-FRONTEND.md
+│   │   ├── 02-BACKEND.md
+│   │   ├── 03-API.md
+│   │   ├── 04-BANCO_DE_DADOS.md
+│   │   ├── 05-AUTENTICACAO.md
+│   │   ├── 06-NOTIFICACOES.md
+│   │   ├── 07-INFRAESTRUTURA.md
+│   │
+│   ├── design
+│   │   │
+│   │   ├── 01-CORES.md
+│   │   ├── 02-TIPOGRAFIA.md
+│   │   ├── 03-ICONOGRAFIA.md
+│   │   ├── 04-COMPONENTES.md
+│   │   ├── 05-UX.md
+│   │   ├── 06-UI.md
+│   │
+│   ├── decisoes
+│   │   │
+│   │   ├── 00-ADR.md
+│   │   ├── 01-ADR-001.md
+│   │   ├── 02-ADR-002.md
+│   │   ├── 03-ADR-003.md
+│   │
+│   └── anexos
+│
+│
+├── business
+│   │
+│   ├── PESSOA_FISICA.md
+│   ├── MEI.md
+│   ├── ASSINATURAS.md
+│   ├── PLANOS.md
+│   ├── LIMITES.md
+│   ├── PERMISSOES.md
+│   ├── METAS_FINANCEIRAS.md
+│   ├── DOCUMENTOS_FISCAIS.md
+│   ├── INTELIGENCIA_TRIBUTARIA.md
+│   ├── INVESTIMENTOS.md
+│   ├── PATRIMONIO.md
+│   ├── FAMILIA.md
+│   └── EDUCACAO_FINANCEIRA.md
+│
+│
+├── intelligence
+│   │
+│   ├── README.md
+│   │
+│   ├── 00_FILOSOFIA_DA_INTELIGENCIA.md
+│   ├── 01_ARQUITETURA_DA_IA.md
+│   ├── 02_MEMORIA.md
+│   ├── 03_PROMPTS.md
+│   ├── 04_AGENTES.md
+│   ├── 05_FERRAMENTAS.md
+│   ├── 06_SEGURANCA_DA_IA.md
+│   │
+│   ├── planner
+│   │      MOTOR_DE_PLANEJAMENTO.md
+│   │      RATEIO_INTELIGENTE.md
+│   │      PREVISAO_DE_SALDO.md
+│   │      METAS.md
+│   │
+│   ├── finance
+│   │      ANALISE_DE_GASTOS.md
+│   │      ANALISE_DE_RECEITAS.md
+│   │      PADROES_DE_CONSUMO.md
+│   │      RECOMENDACOES.md
+│   │
+│   ├── fiscal
+│   │      OCR.md
+│   │      LEITOR_DE_NOTAS.md
+│   │      INTELIGENCIA_TRIBUTARIA.md
+│   │      DOCUMENTOS_FISCAIS.md
+│   │
+│   ├── business
+│   │      IA_PESSOA_FISICA.md
+│   │      IA_MEI.md
+│   │
+│   ├── memory
+│   │      PERFIL_DO_USUARIO.md
+│   │      CONTEXTO_FINANCEIRO.md
+│   │      OBJETIVOS_DO_USUARIO.md
+│   │      PREFERENCIAS.md
+│   │
+│   └── roadmap
+│          EVOLUCAO_DA_INTELIGENCIA.md
+│
+│
+├── modules
+│   │
+│   ├── autenticacao
+│   ├── dashboard
+│   ├── receitas
+│   ├── despesas
+│   ├── transferencias
+│   ├── categorias
+│   ├── contas
+│   ├── cartoes
+│   ├── metas
+│   ├── planejamento
+│   ├── notificacoes
+│   ├── calendario
+│   ├── relatorios
+│   ├── patrimonio
+│   ├── investimentos
+│   ├── documentos
+│   ├── tributos
+│   ├── inteligencia
+│   ├── configuracoes
+│   ├── perfil
+│   └── assinatura
+│
+├── apps
+│   ├── mobile
+│   ├── web
+│   ├── admin
+│   └── api
+│
+├── database
+│
+├── roadmap
+│
+├── sprints
+│
+├── scripts
+│
+├── assets
+│
+├── frontend
+│
+├── backend
+│
+└── shared
