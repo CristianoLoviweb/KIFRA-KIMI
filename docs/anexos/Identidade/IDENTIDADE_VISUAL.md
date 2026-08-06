@@ -33,7 +33,7 @@ Versão para espaços reduzidos.
 
 ---
 
-icone.png
+icone-app.png
 
 Ícone oficial.
 
@@ -45,21 +45,9 @@ Utilização:
 
 ---
 
-icone-app.png
-
-Utilizado pelos navegadores.
-
----
-
 icone-claro.png
 
 Ícone para Android e iOS.
-
----
-
-marca-transparente.png
-
-Versão PNG transparente para materiais gráficos.
 
 ---
 
