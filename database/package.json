@@ -1,0 +1,35 @@
+{
+  "name": "@kifra/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Acesso ao PostgreSQL da plataforma KIFRA — client, schema Drizzle, migrations e seeds.",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json",
+    "lint": "eslint .",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "tsx seeds/run.ts",
+    "db:studio": "drizzle-kit studio"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.13.3",
+    "@types/pg": "^8.15.5",
+    "drizzle-kit": "^0.31.5",
+    "eslint": "^10.8.0",
+    "tsx": "^4.20.5",
+    "typescript": "^6.0.2",
+    "typescript-eslint": "^8.65.0"
+  }
+}

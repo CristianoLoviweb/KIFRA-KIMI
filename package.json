@@ -1,0 +1,35 @@
+{
+  "name": "kifra",
+  "version": "0.0.0",
+  "private": true,
+  "description": "KIFRA — Plataforma de Inteligência Financeira",
+  "workspaces": [
+    "apps/*",
+    "database",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c green,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace apps/api",
+    "dev:web": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down",
+    "db:generate": "npm run db:generate --workspace database",
+    "db:migrate": "npm run db:migrate --workspace database",
+    "db:seed": "npm run db:seed --workspace database",
+    "db:studio": "npm run db:studio --workspace database"
+  },
+  "engines": {
+    "node": ">=20.6.0"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "allowScripts": {
+    "esbuild@0.18.20": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.1": true
+  }
+}

@@ -1,5 +1,17 @@
 export const ROUTES = {
-  home: '/',
+  dashboard: '/',
+  entradas: '/entradas',
+  saidas: '/saidas',
+  contas: '/contas',
+  cartoes: '/cartoes',
+  metas: '/metas',
+  planejamento: '/planejamento',
+  relatorios: '/relatorios',
+  patrimonio: '/patrimonio',
+  investimentos: '/investimentos',
+  documentos: '/documentos',
+  configuracoes: '/configuracoes',
+  perfil: '/perfil',
   underDevelopment: '/em-desenvolvimento',
   notFound: '*',
 } as const

@@ -2,9 +2,11 @@
 ## Documento 06 — Stack Tecnológica
 
 **Documento:** 06_STACK_TECNOLOGICA.md  
-**Versão:** 1.0.0  
+**Versão:** 1.1.0  
 **Status:** Em Desenvolvimento  
-**Última atualização:** 04/08/2026
+**Última atualização:** 07/08/2026
+
+> **Nota de revisão (1.1.0):** os capítulos 7 e 9 foram atualizados conforme o **ADR-001 — Arquitetura da Plataforma** (`docs/adr/ADR-001_ARQUITETURA_DA_PLATAFORMA.md`), que substitui definitivamente a arquitetura originalmente prevista com NestJS + Prisma pela stack **Hono + Drizzle ORM**, e inclui **Docker** como mecanismo oficial de infraestrutura local.
 
 ---
 
@@ -156,7 +158,7 @@ Inclui:
 
 ## Tecnologia
 
-NestJS
+Hono
 
 ---
 
@@ -168,14 +170,16 @@ TypeScript
 
 ## Motivos da escolha
 
-NestJS oferece:
+Conforme decisão registrada no ADR-001, Hono oferece:
 
-- arquitetura modular;
-- escalabilidade;
-- excelente organização;
-- segurança;
-- documentação automática;
+- arquitetura modular e leve;
+- alto desempenho;
+- excelente organização por módulos;
+- validação tipada com Zod;
+- aderência a padrões Web;
 - suporte a APIs modernas.
+
+A API é oficialmente o núcleo da plataforma e expõe suas capacidades através de **Server Functions** — as funções públicas tipadas que constituem o contrato de cada módulo e a única porta de entrada permitida para qualquer aplicação ou integração (ver `docs/07_ARQUITETURA.md`).
 
 Toda regra de negócio deverá residir no backend.
 
@@ -206,9 +210,17 @@ Toda comunicação ocorrerá através da API.
 
 # 9. ORM
 
-Prisma ORM.
+Drizzle ORM.
 
-Responsável pelo acesso ao banco de dados.
+Responsável pelo acesso ao banco de dados e pelo versionamento do schema através de migrações geradas pelo drizzle-kit, conforme decisão registrada no ADR-001.
+
+---
+
+# 9.1. Containers
+
+Docker.
+
+O PostgreSQL é disponibilizado localmente através de Docker Compose, garantindo ambiente reproduzível e idêntico para todos os desenvolvedores.
 
 ---
 
@@ -282,6 +294,7 @@ Ferramentas principais:
 - Flutter SDK
 - Android Studio
 - PostgreSQL
+- Docker
 
 ---
 

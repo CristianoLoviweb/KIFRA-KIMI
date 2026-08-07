@@ -2,14 +2,13 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 
 import type { ThemeMode } from '@/types'
 
-import { getSystemTheme, ThemeContext } from './theme-context'
+import { ThemeContext } from './theme-context'
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<ThemeMode>('system')
+  const [theme, setTheme] = useState<ThemeMode>('light')
 
   useEffect(() => {
-    const resolvedTheme = theme === 'system' ? getSystemTheme() : theme
-    document.documentElement.classList.toggle('dark', resolvedTheme === 'dark')
+    document.documentElement.classList.toggle('dark', theme === 'dark')
   }, [theme])
 
   const value = useMemo(() => ({ theme, setTheme }), [theme])

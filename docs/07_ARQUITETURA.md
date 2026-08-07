@@ -2,9 +2,11 @@
 ## Documento 07 — Arquitetura
 
 **Documento:** 07_ARQUITETURA.md  
-**Versão:** 1.0.0  
+**Versão:** 1.1.0  
 **Status:** Em Desenvolvimento  
-**Última atualização:** 04/08/2026
+**Última atualização:** 07/08/2026
+
+> **Nota de revisão (1.1.0):** atualizado conforme o **ADR-001 — Arquitetura da Plataforma** (`docs/adr/ADR-001_ARQUITETURA_DA_PLATAFORMA.md`). Incluída a definição oficial de **Server Functions** (seção 11.1), a organização física dos pacotes do monorepo (seção 12.1) e a camada de Server Functions na arquitetura dos módulos (seção 13).
 
 ---
 
@@ -437,6 +439,24 @@ Sua principal responsabilidade será garantir que qualquer aplicação obtenha e
 
 ---
 
+# 11.1. Server Functions
+
+Conforme decisão registrada no ADR-001, a API expõe oficialmente suas capacidades através de **Server Functions**.
+
+Server Functions são as funções públicas tipadas expostas pela API. Cada módulo da plataforma define seu contrato através de suas Server Functions, que constituem a **única porta de entrada** que qualquer aplicação ou integração poderá invocar.
+
+Princípios obrigatórios:
+
+- toda operação da plataforma é executada através de uma Server Function;
+- nenhuma aplicação (Web, Mobile, Administração) ou integração (Open Finance, OCR, APIs públicas, webhooks, parceiros) acessa Service, Repository ou Banco de Dados diretamente;
+- cada Server Function possui contrato tipado, definido e versionado no pacote compartilhado `@kifra/shared`;
+- as Server Functions são expostas externamente sob o prefixo versionado `/v1`;
+- a evolução de uma Server Function deverá preservar compatibilidade com seus consumidores.
+
+A camada de rotas (Controller) da API existe exclusivamente para transportar as requisições até as Server Functions correspondentes, não possuindo qualquer regra de negócio.
+
+---
+
 # 12. Organização da API
 
 A API será organizada por módulos independentes.
@@ -487,12 +507,43 @@ A comunicação ocorrerá apenas através de interfaces públicas.
 
 ---
 
+# 12.1. Organização Física dos Pacotes
+
+Conforme o ADR-001, a plataforma é organizada como um monorepo com npm workspaces, composto pelos seguintes pacotes oficiais:
+
+```
+KIFRA
+
+apps/
+
+  web/        Aplicação Web (React + Vite) — consome exclusivamente a API
+
+  api/        API oficial (@kifra/api, Hono) — expõe as Server Functions sob /v1
+
+database/     Pacote de persistência (@kifra/database, Drizzle ORM) — schema, migrações e seeds
+
+shared/       Pacote de contratos (@kifra/shared) — tipos, schemas Zod, DTOs e catálogo de eventos
+```
+
+Regras obrigatórias:
+
+- `apps/api` é o único pacote autorizado a acessar `database`;
+- `shared` não contém regra de negócio nem acesso a banco — apenas contratos;
+- `apps/web` comunica-se com a plataforma exclusivamente através das Server Functions expostas em `/v1`;
+- nenhum pacote poderá contornar essas dependências.
+
+---
+
 # 13. Arquitetura dos Módulos
 
 Cada módulo deverá seguir obrigatoriamente a seguinte estrutura.
 
 ```
-Controller
+Controller (Rotas)
+
+↓
+
+Server Functions
 
 ↓
 
@@ -516,6 +567,16 @@ Database
 Responsável apenas por receber requisições e retornar respostas.
 
 Nenhuma regra de negócio poderá existir nesta camada.
+
+---
+
+### Server Functions
+
+Camada de contrato público do módulo (ver seção 11.1).
+
+Responsável por expor as operações oficiais do módulo de forma tipada.
+
+Nenhuma aplicação ou integração poderá ultrapassar esta camada.
 
 ---
 

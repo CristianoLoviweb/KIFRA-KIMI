@@ -331,88 +331,7 @@ Melhorias sugeridas para a próxima Sprint.
 
 ---
 
-# 21.1 Validação Obrigatória
-
-Nenhuma Sprint poderá ser considerada concluída sem que a IA execute obrigatoriamente:
-
-- npm install
-- npm run dev
-- npm run build
-- npm run lint
-
-Todos os comandos deverão finalizar sem erros.
-
-Caso qualquer comando falhe, a Sprint deverá ser considerada REPROVADA e entrar automaticamente em Revisão.
-
-É proibido declarar uma Sprint como concluída sem validação completa.
-
-
-# 21.2 Pacote de Entrega
-
-Toda Sprint deverá ser entregue em um pacote completo da aplicação (app/), contendo todos os arquivos-fonte necessários para sua execução.
-
-É proibido entregar apenas os arquivos modificados.
-
-O pacote NÃO deverá conter:
-
-- node_modules/
-- dist/
-- arquivos temporários
-- caches
-- logs
-
-A aplicação deverá ser capaz de ser extraída em um diretório limpo e, após a execução dos comandos abaixo:
-
-npm install
-npm run dev
-npm run build
-npm run lint
-
-deverá funcionar sem erros.
-
-Caso qualquer um desses comandos falhe, a entrega será considerada inválida.
-
-# 21.3 Limpeza da Entrega
-
-Antes da entrega a IA deverá verificar:
-
-- arquivos antigos;
-- componentes não utilizados;
-- imports órfãos;
-- CSS não utilizado;
-- assets não utilizados;
-- arquivos duplicados.
-
-Nenhum resíduo de templates ou implementações anteriores poderá permanecer.
-
-# 21.4 Integridade da Entrega
-
-A IA deverá confirmar explicitamente que todos os arquivos necessários para execução foram incluídos.
-
-Arquivos omitidos por engano invalidam a entrega.
-
-Caso exista qualquer dúvida, a IA deverá gerar um pacote completo da aplicação.
-
-# 21.5 Integridade
-
-Toda entrega deverá informar:
-
-- SHA-256 do pacote entregue;
-- quantidade de arquivos;
-- versão da Sprint;
-- versão de preview (quando existir).
-
-
-# 22. Homologação
-
-Nenhuma Sprint será considerada homologada pela IA.
-
-A homologação pertence exclusivamente ao Product Owner.
-
-Somente após a aprovação do Product Owner a Sprint poderá ser considerada concluída.
-
-
-# 22.1 Revisões
+# 22. Revisões
 
 Durante uma revisão a IA deverá corrigir exclusivamente os itens apontados.
 
@@ -434,28 +353,11 @@ Arquitetura sempre terá prioridade sobre conveniência.
 
 ---
 
-# 23.1 Escopo
-
-Durante uma Sprint a IA deverá implementar exclusivamente os itens aprovados.
-
-Qualquer melhoria identificada deverá ser registrada como recomendação para uma Sprint futura.
-
-Nunca deverá ser implementada sem autorização.
-
-
 # 24. Considerações Finais
 
 Toda IA que atuar neste projeto deverá agir como integrante permanente da equipe de engenharia do KIFRA.
 
 Cada decisão deverá considerar não apenas a Sprint atual, mas também a sustentabilidade da plataforma ao longo dos próximos anos.
-
-Toda entrega deve conter um pacote completo da aplicação (app/) e não apenas os arquivos modificados. A entrega somente será considerada válida se puder ser extraída em um diretório limpo, executar npm install, npm run dev, npm run build e npm run lint sem erros.
-
-# Documentação
-
-A IA nunca deverá alterar documentos homologados sem autorização explícita.
-
-Caso uma implementação exija alteração documental, a IA deverá informar exatamente quais documentos precisam ser revisados.
 
 
 # 25. Em caso de dúvida

@@ -8,7 +8,3 @@ export interface ThemeContextValue {
 }
 
 export const ThemeContext = createContext<ThemeContextValue | undefined>(undefined)
-
-export function getSystemTheme(): Exclude<ThemeMode, 'system'> {
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
-}

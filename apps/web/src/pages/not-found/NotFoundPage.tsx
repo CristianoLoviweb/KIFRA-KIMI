@@ -10,10 +10,10 @@ export function NotFoundPage() {
         <span className="text-sm font-medium uppercase tracking-wide text-primary">404</span>
         <h1 className="mt-4 text-3xl font-semibold tracking-tight">Não encontramos esta página</h1>
         <p className="mt-4 text-muted-foreground">
-          O endereço acessado não existe nesta fundação inicial. Você pode voltar ao início com segurança.
+          O endereço acessado não existe nesta estrutura da plataforma. Você pode voltar ao Dashboard com segurança.
         </p>
         <Button asChild className="mt-8">
-          <Link to={ROUTES.home}>Voltar ao início</Link>
+          <Link to={ROUTES.dashboard}>Voltar ao Dashboard</Link>
         </Button>
       </div>
     </section>

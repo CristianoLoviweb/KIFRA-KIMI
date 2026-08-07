@@ -172,6 +172,75 @@ A documentação oficial encontra-se na pasta **docs**.
 
 ---
 
+# Pré-requisitos
+
+Requisitos mínimos para executar o projeto localmente:
+
+- **Node.js** 24 ou superior
+- **npm** 11 ou superior
+- **Docker Desktop**
+- **Git**
+
+Observações importantes:
+
+- O Docker Desktop deve estar iniciado antes da execução da aplicação.
+- O PostgreSQL será provisionado automaticamente pelo Docker Compose — não é necessário instalar o PostgreSQL manualmente.
+- O arquivo `.env` deve ser criado a partir do `.env.example` antes da primeira execução.
+
+---
+
+# Primeira execução
+
+## 1. Criar o arquivo de variáveis de ambiente
+
+Linux/macOS:
+
+```bash
+cp .env.example .env
+```
+
+Windows (Prompt de Comando):
+
+```cmd
+copy .env.example .env
+```
+
+## 2. Iniciar o Docker Desktop
+
+O Docker Desktop deve estar em execução antes dos próximos passos.
+
+## 3. Executar os comandos
+
+```bash
+npm install
+
+npm run db:up
+
+npm run db:migrate
+
+npm run db:seed
+
+npm run dev
+```
+
+Finalidade de cada comando:
+
+| Comando | Finalidade |
+|---|---|
+| `npm install` | Instala as dependências de todos os pacotes do monorepo (Web, API, database e shared). |
+| `npm run db:up` | Inicia o container do PostgreSQL via Docker Compose. |
+| `npm run db:migrate` | Aplica as migrações, criando a estrutura do banco de dados. |
+| `npm run db:seed` | Executa o mecanismo de seeds do banco de dados. |
+| `npm run dev` | Inicia simultaneamente a API (Server Functions em `/v1`) e a aplicação Web. |
+
+Observações importantes:
+
+- O Docker Desktop deve estar iniciado antes da execução.
+- O PostgreSQL será criado automaticamente via Docker Compose.
+- O arquivo `.env` deve existir antes da execução da API.
+
+---
+
 # Filosofia
 
 O KIFRA foi desenvolvido seguindo alguns princípios fundamentais.

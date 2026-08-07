@@ -1,3 +1,6 @@
 export { ErrorBoundary } from './feedback/ErrorBoundary'
 export { LoadingScreen } from './feedback/LoadingScreen'
-export { Button } from './ui/button'
+export { ModulePlaceholder } from './feedback/ModulePlaceholder'
+export { SplashScreen } from './feedback/SplashScreen'
+export { Footer, Header, MainContent, MobileNavigation, Sidebar } from './layout'
+export * from './ui'
